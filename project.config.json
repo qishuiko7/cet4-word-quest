@@ -22,14 +22,7 @@
     "es6": true,
     "minified": true,
     "postcss": true,
-    "urlCheck": true,
-    "packNpmManually": true,
-    "packNpmRelationList": [
-      {
-        "packageJsonPath": "./package.json",
-        "miniprogramNpmDistDir": "./"
-      }
-    ]
+    "urlCheck": true
   },
   "compileType": "miniprogram",
   "appid": "touristappid",

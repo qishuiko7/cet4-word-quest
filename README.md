@@ -30,6 +30,16 @@
 
 ---
 
+## 在线体验
+
+不想装微信开发者工具？网页版功能完全一致，浏览器打开即可使用：
+
+**https://wbapp-yyozbwnviykwd0gmlw8jzg.apps.workbuddy.host/?sharecode=ZFRAXRXFG7**
+
+网页版与小程序共用词库、出题引擎与掌握度模型，仅将本地存储接口从 `wx.storage` 换成浏览器的 `localStorage`，因此两端数据独立、逻辑一致。
+
+---
+
 ## 运行
 
 需要 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。

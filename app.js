@@ -3,11 +3,9 @@
  *
  * 这里只保存跨页面共享的少量状态（例如最近一次答题结果），
  * 学习进度、错词、统计等持久化数据统一由 utils/store.js 管理。
+ *
+ * 说明：本工程不依赖任何 npm 包，导入微信开发者工具即可直接编译运行。
  */
-
-try {
-  require('@tencent-ai/workbuddy-analytics').init({ applicationId: '__WORKBUDDY_APPLICATION_ID__' });
-} catch (_) {}
 
 App({
   globalData: {
