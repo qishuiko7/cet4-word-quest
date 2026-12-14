@@ -1,0 +1,261 @@
+/* ---------- 顶部问候 ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 10px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.date-text {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.streak-badge {
+  display: flex;
+  align-items: baseline;
+  padding: 5px 12px;
+  border-radius: 499.5px;
+  background: linear-gradient(135deg, #FFF1E0, #FFE4C4);
+}
+
+.streak-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: #E07A1F;
+}
+
+.streak-label {
+  margin-left: 3px;
+  font-size: 11px;
+  color: #B4611A;
+}
+
+/* ---------- 今日学习卡 ---------- */
+.today-card {
+  position: relative;
+  padding: 14px 14px 10px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #4A7DFF 0%, #6C5CE7 100%);
+  box-shadow: 0 8px 20px rgba(74, 125, 255, 0.28);
+  color: #fff;
+}
+
+.today-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.today-right {
+  text-align: right;
+}
+
+.today-label {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.today-num-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 2px;
+}
+
+.today-num {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.today-num.accent {
+  color: #FFE9A8;
+}
+
+.today-unit {
+  margin-left: 3px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.today-progress {
+  margin-top: 10px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.progress-head .text-3 {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.today-card .progress-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.today-card .progress-fill {
+  background: #FFFFFF;
+}
+
+.tip-row {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.tip-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- 主按钮 ---------- */
+.main-btn {
+  margin-top: 10px;
+}
+
+.retry-btn {
+  padding: 0 32px;
+  height: 40px;
+  font-size: 14px;
+}
+
+/* ---------- 模式区 ---------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 11px 4px 7px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.mode-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.mode-item {
+  display: flex;
+  flex-direction: column;
+  width: 48.5%;
+  box-sizing: border-box;
+  margin-bottom: 7px;
+  padding: 10px 10px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(27, 34, 51, 0.05);
+  transition: transform 0.15s;
+}
+
+.mode-item:active {
+  transform: scale(0.98);
+}
+
+.mode-disabled {
+  opacity: 0.5;
+}
+
+.mode-icon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.mode-blue {
+  background: #EDF2FF;
+  color: #3B6FF6;
+}
+
+.mode-purple {
+  background: #F1EDFE;
+  color: #6C5CE7;
+}
+
+.mode-orange {
+  background: #FFF3E6;
+  color: #E07A1F;
+}
+
+.mode-red {
+  background: #FDECEC;
+  color: #E5484D;
+}
+
+.mode-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mode-desc {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* ---------- 底部数据 ---------- */
+.stat-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 10px 0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(27, 34, 51, 0.04);
+}
+
+.stat-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stat-value.danger {
+  color: var(--danger);
+}
+
+.stat-label {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+}

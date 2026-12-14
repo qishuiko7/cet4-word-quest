@@ -1,0 +1,168 @@
+<view class="page quiz-page">
+
+  <!-- 顶部：退出 / 进度 / 得分 -->
+  <view class="quiz-top" wx:if="{{viewState === 'answering' || viewState === 'finished'}}">
+    <view class="quit-btn" bindtap="handleQuit">✕</view>
+    <view class="quiz-progress">
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+      <text class="quiz-count">{{index + 1}} / {{total}}</text>
+    </view>
+    <view class="score-chip">
+      <text class="score-num">{{score}}</text>
+      <text class="score-unit">分</text>
+    </view>
+  </view>
+
+  <!-- ========== 答题中 ========== -->
+  <block wx:if="{{viewState === 'answering'}}">
+
+    <view class="question-card">
+      <text class="q-hint">{{current.hint}}</text>
+
+      <!-- 选择题题干 -->
+      <block wx:if="{{current.type !== 'spell'}}">
+        <text class="q-prompt">{{current.prompt}}</text>
+        <view class="q-meta" wx:if="{{current.phonetic}}">
+          <text class="q-phonetic">{{current.phonetic}}</text>
+          <text class="tag tag-gray">{{current.pos}}</text>
+        </view>
+      </block>
+
+      <!-- 拼写题 -->
+      <block wx:if="{{current.type === 'spell'}}">
+        <text class="q-prompt q-prompt-cn">{{current.prompt}}</text>
+        <view class="q-meta">
+          <text class="q-phonetic">{{current.phonetic}}</text>
+          <text class="tag tag-gray">{{current.pos}}</text>
+          <text class="tag tag-blue">{{current.letterCount}} 字母</text>
+        </view>
+        <text class="q-pattern mono">{{current.hintPattern}}</text>
+        <input
+          class="spell-input mono"
+          value="{{inputText}}"
+          placeholder="输入完整单词"
+          placeholder-class="spell-placeholder"
+          bindinput="handleSpellInput"
+          confirm-type="done"
+          bindconfirm="handleSpellSubmit"
+          disabled="{{answered}}"
+        />
+        <view
+          class="btn btn-primary spell-btn {{answered ? 'btn-disabled' : ''}}"
+          bindtap="handleSpellSubmit"
+        >提交答案</view>
+      </block>
+
+      <!-- 选项 -->
+      <view class="options" wx:if="{{current.type !== 'spell'}}">
+        <view
+          class="option opt-{{optionStates[optIndex]}}"
+          wx:for="{{current.options}}"
+          wx:for-index="optIndex"
+          wx:key="*this"
+          data-index="{{optIndex}}"
+          bindtap="handleOptionTap"
+        >
+          <text class="opt-label">{{optIndex + 1}}</text>
+          <text class="opt-text">{{item}}</text>
+          <text class="opt-mark" wx:if="{{answered && optionStates[optIndex] === 'correct'}}">✓</text>
+          <text class="opt-mark" wx:if="{{answered && optionStates[optIndex] === 'wrong'}}">✕</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作答反馈 -->
+    <view class="feedback {{isCorrect ? 'fb-correct' : 'fb-wrong'}}" wx:if="{{answered}}">
+      <view class="fb-head">
+        <text class="fb-icon">{{isCorrect ? '✓' : '✕'}}</text>
+        <text class="fb-title">{{isCorrect ? '答对了' : '答错了'}}</text>
+        <text class="fb-combo" wx:if="{{isCorrect && combo >= 3}}">连对 {{combo}}</text>
+      </view>
+
+      <view class="fb-answer" wx:if="{{!isCorrect}}">
+        <text class="fb-answer-label">正确答案</text>
+        <text class="fb-answer-text">{{current.answerText}}</text>
+      </view>
+
+      <view class="fb-example">
+        <text class="fb-ex-en">{{current.word.example}}</text>
+        <text class="fb-ex-cn">{{current.word.exampleCn}}</text>
+      </view>
+
+      <view class="btn btn-primary next-btn" bindtap="handleNext">
+        {{index + 1 >= total ? '查看结果' : '下一题'}}
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== 空态：没有可出的题 ========== -->
+  <view class="state-box" wx:elif="{{viewState === 'empty'}}">
+    <text class="state-emoji">🎉</text>
+    <text class="state-title">暂无待复习的错词</text>
+    <text class="state-desc">错词都掌握了，去闯一轮新题吧</text>
+    <view class="btn btn-primary state-btn" bindtap="handleBackHome">返回首页</view>
+  </view>
+
+  <!-- ========== 错误态 ========== -->
+  <view class="state-box" wx:elif="{{viewState === 'error'}}">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-title">出题失败</text>
+    <text class="state-desc">读取学习记录时出错</text>
+    <view class="btn btn-ghost state-btn" bindtap="handleBackHome">返回首页</view>
+  </view>
+
+  <!-- ========== 结算 ========== -->
+  <block wx:elif="{{viewState === 'finished'}}">
+
+    <view class="result-card">
+      <text class="result-grade">{{result.grade}}</text>
+      <view class="result-score-row">
+        <text class="result-score">{{result.score}}</text>
+        <text class="result-score-unit">分</text>
+      </view>
+      <text class="result-mode">{{modeName}} · 用时 {{elapsedText}}</text>
+
+      <view class="result-stats">
+        <view class="rs-cell">
+          <text class="rs-value">{{result.correct}}/{{result.total}}</text>
+          <text class="rs-label">答对</text>
+        </view>
+        <view class="rs-divider"></view>
+        <view class="rs-cell">
+          <text class="rs-value">{{result.accuracy}}%</text>
+          <text class="rs-label">正确率</text>
+        </view>
+        <view class="rs-divider"></view>
+        <view class="rs-cell">
+          <text class="rs-value">{{result.maxCombo}}</text>
+          <text class="rs-label">最高连对</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card wrong-summary" wx:if="{{result.wrongWords.length > 0}}">
+      <view class="ws-head">
+        <text class="title-md">本轮错词</text>
+        <text class="text-3">已加入错词本</text>
+      </view>
+      <view class="ws-item" wx:for="{{result.wrongWords}}" wx:key="word">
+        <view class="ws-left">
+          <text class="ws-word">{{item.word}}</text>
+          <text class="ws-phonetic">{{item.phonetic}}</text>
+        </view>
+        <text class="ws-meaning">{{item.meaning}}</text>
+      </view>
+    </view>
+
+    <view class="card perfect-card" wx:else>
+      <text class="perfect-emoji">🌟</text>
+      <text class="perfect-text">全对，本轮没有错词</text>
+    </view>
+
+    <view class="btn btn-primary result-btn" bindtap="handleRestart">再来一轮</view>
+    <view class="btn btn-ghost result-btn" bindtap="handleBackHome">返回首页</view>
+  </block>
+
+</view>

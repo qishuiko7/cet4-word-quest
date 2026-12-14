@@ -1,0 +1,74 @@
+<view class="page">
+
+  <!-- 顶部概览 -->
+  <view class="head" wx:if="{{viewState === 'ready'}}">
+    <view class="head-left">
+      <text class="head-num">{{total}}</text>
+      <text class="head-label">个待攻克</text>
+    </view>
+    <view class="btn btn-primary review-btn" bindtap="handleReview">专项复习</view>
+  </view>
+
+  <!-- 加载态 -->
+  <view class="state-box" wx:if="{{viewState === 'loading'}}">
+    <text class="state-emoji">📖</text>
+    <text class="state-title">正在读取错词</text>
+    <text class="state-desc">马上就好</text>
+  </view>
+
+  <!-- 错误态 -->
+  <view class="state-box" wx:elif="{{viewState === 'error'}}">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-title">读取失败</text>
+    <text class="state-desc">本地存储暂时不可用</text>
+    <view class="btn btn-ghost state-btn" bindtap="handleRetry">重试</view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="state-box" wx:elif="{{viewState === 'empty'}}">
+    <text class="state-emoji">🌱</text>
+    <text class="state-title">错词本是空的</text>
+    <text class="state-desc">答错的单词会自动收进这里</text>
+    <view class="btn btn-ghost state-btn" bindtap="handleGoQuiz">去闯关</view>
+  </view>
+
+  <!-- 列表 -->
+  <block wx:else>
+    <view class="hint-row">
+      <text class="hint-text">按错误次数排序，答对次数达到 4 次后自动移出</text>
+    </view>
+
+    <view class="wrong-card" wx:for="{{list}}" wx:key="id">
+      <view class="wc-main">
+        <view class="wc-left">
+          <text class="wc-word">{{item.word}}</text>
+          <view class="wc-meta">
+            <text class="wc-phonetic">{{item.phonetic}}</text>
+            <text class="tag tag-gray">{{item.pos}}</text>
+          </view>
+          <text class="wc-meaning">{{item.meaning}}</text>
+        </view>
+        <view class="wc-right">
+          <view class="wc-badge">
+            <text class="wc-badge-num">{{item.wrong}}</text>
+            <text class="wc-badge-label">错次</text>
+          </view>
+          <text class="wc-level">掌握 {{item.levelText}}</text>
+        </view>
+      </view>
+
+      <view class="wc-actions">
+        <view class="wc-level-bar">
+          <view class="wc-level-fill" style="width: {{item.level * 20}}%"></view>
+        </view>
+        <view
+          class="wc-remove"
+          data-id="{{item.id}}"
+          data-word="{{item.word}}"
+          bindtap="handleRemove"
+        >已掌握</view>
+      </view>
+    </view>
+  </block>
+
+</view>

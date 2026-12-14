@@ -1,0 +1,213 @@
+/* ==========================================================
+   截图预览外壳：模拟 iPhone X 尺寸的微信小程序界面
+   仅用于生成设计文档配图，不参与小程序运行
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 375px;
+  height: 812px;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: 375px;
+  height: 812px;
+  background: var(--bg, #F4F6FB);
+  overflow: hidden;
+}
+
+/* ---------- 状态栏 ---------- */
+.statusbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 22px 0 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1B2233;
+  background: #fff;
+}
+
+.sb-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sb-icon {
+  display: inline-block;
+}
+
+.sb-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.sb-bars i {
+  display: block;
+  width: 3px;
+  background: #1B2233;
+  border-radius: 1px;
+}
+
+.sb-bars i:nth-child(1) { height: 4px; }
+.sb-bars i:nth-child(2) { height: 6px; }
+.sb-bars i:nth-child(3) { height: 8px; }
+.sb-bars i:nth-child(4) { height: 10px; }
+
+.sb-battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 1px solid rgba(27, 34, 51, 0.4);
+  border-radius: 3px;
+}
+
+.sb-battery::after {
+  position: absolute;
+  top: 3px;
+  right: -3px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(27, 34, 51, 0.4);
+  content: "";
+}
+
+.sb-battery i {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  bottom: 1px;
+  width: 72%;
+  border-radius: 1.5px;
+  background: #1B2233;
+}
+
+/* ---------- 导航栏 ---------- */
+.navbar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background: #fff;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.navbar-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1B2233;
+}
+
+.navbar-back {
+  position: absolute;
+  left: 16px;
+  font-size: 20px;
+  color: #1B2233;
+  line-height: 1;
+}
+
+.navbar-capsule {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 78px;
+  height: 30px;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  color: #1B2233;
+}
+
+.navbar-capsule span {
+  line-height: 1;
+}
+
+.navbar-capsule .dot-sep {
+  width: 0.5px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- 内容区 ---------- */
+.viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 覆盖 app.css 中依赖 100vh 的写法 */
+.viewport .page {
+  min-height: auto;
+  padding: 12px 16px 24px;
+}
+
+/* ---------- tabBar ---------- */
+.tabbar {
+  display: flex;
+  flex-shrink: 0;
+  height: 50px;
+  padding-bottom: 0;
+  background: #fff;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.tab-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #8A94A6;
+}
+
+.tab-item.active {
+  color: #3B6FF6;
+  font-weight: 600;
+}
+
+/* ---------- 无 tabBar 时的底部安全区 ---------- */
+.home-indicator {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  background: #fff;
+}
+
+.home-indicator::after {
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: #1B2233;
+  content: "";
+}
+
+.home-indicator.on-bg {
+  background: var(--bg, #F4F6FB);
+}

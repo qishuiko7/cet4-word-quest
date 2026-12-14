@@ -1,0 +1,104 @@
+<view class="page">
+
+  <!-- 加载态 -->
+  <view class="state-box" wx:if="{{viewState === 'loading'}}">
+    <text class="state-emoji">📊</text>
+    <text class="state-title">正在统计</text>
+    <text class="state-desc">马上就好</text>
+  </view>
+
+  <!-- 错误态 -->
+  <view class="state-box" wx:elif="{{viewState === 'error'}}">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-title">统计失败</text>
+    <text class="state-desc">本地存储暂时不可用</text>
+    <view class="btn btn-ghost state-btn" bindtap="handleRetry">重试</view>
+  </view>
+
+  <block wx:else>
+
+    <!-- 总览 -->
+    <view class="overview-card">
+      <text class="ov-title">累计学习</text>
+      <view class="ov-main">
+        <view class="ov-cell">
+          <text class="ov-value">{{overview.answered}}</text>
+          <text class="ov-label">答题总数</text>
+        </view>
+        <view class="ov-divider"></view>
+        <view class="ov-cell">
+          <text class="ov-value">{{overview.accuracy}}%</text>
+          <text class="ov-label">总正确率</text>
+        </view>
+        <view class="ov-divider"></view>
+        <view class="ov-cell">
+          <text class="ov-value">{{overview.bestStreak}}</text>
+          <text class="ov-label">最高连对</text>
+        </view>
+      </view>
+
+      <view class="ov-progress">
+        <view class="progress-head">
+          <text class="ov-progress-label">已掌握 {{overview.mastered}} / {{overview.totalWords}}</text>
+          <text class="ov-progress-label">{{overview.progressPercent}}%</text>
+        </view>
+        <view class="progress-track">
+          <view class="progress-fill" style="width: {{overview.progressPercent}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日 -->
+    <view class="card">
+      <view class="card-head">
+        <text class="title-md">今日</text>
+        <text class="text-3">每天 10 题，一个月就是 300 题</text>
+      </view>
+      <view class="today-row">
+        <view class="today-cell">
+          <text class="today-num">{{overview.todayAnswered}}</text>
+          <text class="today-label">已练题数</text>
+        </view>
+        <view class="today-cell">
+          <text class="today-num">{{overview.todayCorrect}}</text>
+          <text class="today-label">答对</text>
+        </view>
+        <view class="today-cell">
+          <text class="today-num accent">{{todayAccuracy}}%</text>
+          <text class="today-label">今日正确率</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 掌握度分布 -->
+    <view class="card">
+      <view class="card-head">
+        <text class="title-md">掌握度分布</text>
+        <text class="text-3">共 {{overview.totalWords}} 词</text>
+      </view>
+
+      <view class="dist-row" wx:for="{{distribution}}" wx:key="level">
+        <text class="dist-label">{{item.label}}</text>
+        <view class="dist-bar">
+          <view class="dist-fill dist-lv-{{item.level}}" style="width: {{item.percent}}%"></view>
+        </view>
+        <text class="dist-count">{{item.count}}</text>
+      </view>
+    </view>
+
+    <!-- 错词入口 -->
+    <view class="card link-card" bindtap="handleGoWrong">
+      <view class="link-left">
+        <text class="link-title">错词待复习</text>
+        <text class="link-desc">答错的词会自动进入错词本</text>
+      </view>
+      <text class="link-num">{{overview.wrongCount}}</text>
+    </view>
+
+    <!-- 危险操作 -->
+    <view class="btn btn-ghost reset-btn" bindtap="handleReset">清空学习记录</view>
+    <text class="reset-tip">清空后掌握度、错词与统计都会归零</text>
+
+  </block>
+
+</view>

@@ -1,0 +1,112 @@
+<view class="page">
+
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="header-left">
+      <text class="greeting">{{greeting}}</text>
+      <text class="date-text">{{dateText}}</text>
+    </view>
+    <view class="streak-badge" wx:if="{{overview.streak > 0}}">
+      <text class="streak-num">{{overview.streak}}</text>
+      <text class="streak-label">连对</text>
+    </view>
+  </view>
+
+  <!-- 加载态 -->
+  <view class="state-box" wx:if="{{viewState === 'loading'}}">
+    <text class="state-emoji">📚</text>
+    <text class="state-title">正在读取学习记录</text>
+    <text class="state-desc">马上就好</text>
+  </view>
+
+  <!-- 错误态 -->
+  <view class="state-box" wx:elif="{{viewState === 'error'}}">
+    <text class="state-emoji">⚠️</text>
+    <text class="state-title">读取学习记录失败</text>
+    <text class="state-desc">本地存储可能暂时不可用</text>
+    <view class="btn btn-ghost retry-btn" bindtap="handleRetry">重试</view>
+  </view>
+
+  <!-- 正常内容 -->
+  <block wx:else>
+
+    <!-- 今日学习卡 -->
+    <view class="today-card">
+      <view class="today-top">
+        <view>
+          <text class="today-label">今日已练</text>
+          <view class="today-num-row">
+            <text class="today-num">{{overview.todayAnswered}}</text>
+            <text class="today-unit">题</text>
+          </view>
+        </view>
+        <view class="today-right">
+          <text class="today-label">总正确率</text>
+          <view class="today-num-row">
+            <text class="today-num accent">{{overview.accuracy}}</text>
+            <text class="today-unit">%</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="today-progress">
+        <view class="progress-head">
+          <text class="text-3">词库掌握进度</text>
+          <text class="text-3">{{overview.mastered}} / {{overview.totalWords}}</text>
+        </view>
+        <view class="progress-track">
+          <view class="progress-fill" style="width: {{overview.progressPercent}}%"></view>
+        </view>
+      </view>
+
+      <view class="tip-row">
+        <text class="tip-text">{{tipText}}</text>
+      </view>
+    </view>
+
+    <!-- 主按钮 -->
+    <view class="btn btn-primary main-btn" bindtap="startQuiz">
+      开始闯关 · {{quizSize}} 题
+    </view>
+
+    <!-- 模式选择 -->
+    <view class="section-head">
+      <text class="section-title">选个模式</text>
+      <text class="section-sub">换着花样记，不容易腻</text>
+    </view>
+
+    <view class="mode-grid">
+      <view
+        class="mode-item {{item.disabled ? 'mode-disabled' : ''}}"
+        wx:for="{{modes}}"
+        wx:key="key"
+        data-mode="{{item.key}}"
+        data-disabled="{{item.disabled}}"
+        bindtap="startMode"
+      >
+        <view class="mode-icon mode-{{item.accent}}">{{item.icon}}</view>
+        <text class="mode-name">{{item.name}}</text>
+        <text class="mode-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <!-- 数据概览 -->
+    <view class="stat-row">
+      <view class="stat-cell">
+        <text class="stat-value">{{overview.mastered}}</text>
+        <text class="stat-label">已掌握</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-cell">
+        <text class="stat-value danger">{{overview.wrongCount}}</text>
+        <text class="stat-label">错词</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-cell">
+        <text class="stat-value">{{overview.answered}}</text>
+        <text class="stat-label">累计答题</text>
+      </view>
+    </view>
+
+  </block>
+</view>

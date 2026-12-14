@@ -1,0 +1,163 @@
+/* ---------- 顶部概览 ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 8rpx 32rpx;
+}
+
+.head-left {
+  display: flex;
+  align-items: baseline;
+}
+
+.head-num {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: var(--danger);
+  line-height: 1;
+}
+
+.head-label {
+  margin-left: 10rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.review-btn {
+  height: 72rpx;
+  padding: 0 36rpx;
+  font-size: 28rpx;
+}
+
+.hint-row {
+  padding: 0 8rpx 20rpx;
+}
+
+.hint-text {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+/* ---------- 错词卡 ---------- */
+.wrong-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx 28rpx 20rpx;
+  border-radius: 26rpx;
+  background: #fff;
+  box-shadow: 0 4rpx 20rpx rgba(27, 34, 51, 0.05);
+}
+
+.wc-main {
+  display: flex;
+  justify-content: space-between;
+}
+
+.wc-left {
+  flex: 1;
+  min-width: 0;
+  padding-right: 20rpx;
+}
+
+.wc-word {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.wc-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+}
+
+.wc-phonetic {
+  margin-right: 12rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.wc-meaning {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.wc-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.wc-badge {
+  display: flex;
+  align-items: baseline;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: var(--danger-bg);
+}
+
+.wc-badge-num {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.wc-badge-label {
+  margin-left: 4rpx;
+  font-size: 20rpx;
+  color: var(--danger);
+}
+
+.wc-level {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+/* ---------- 底部操作 ---------- */
+.wc-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid var(--line);
+}
+
+.wc-level-bar {
+  flex: 1;
+  height: 10rpx;
+  margin-right: 24rpx;
+  border-radius: 999rpx;
+  background: #EFF2F8;
+  overflow: hidden;
+}
+
+.wc-level-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #FFB020, #16A34A);
+  transition: width 0.3s;
+}
+
+.wc-remove {
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: #F2F5FB;
+  color: var(--text-2);
+  font-size: 22rpx;
+}
+
+.wc-remove:active {
+  background: #E6EBF5;
+}
+
+.state-btn {
+  padding: 0 64rpx;
+  height: 84rpx;
+  font-size: 28rpx;
+}

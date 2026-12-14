@@ -1,0 +1,177 @@
+/* ==========================================================
+   CET-4 单词闯关 —— 全局样式
+   设计基准：750rpx 宽，主色蓝紫渐变，卡片式布局
+   ========================================================== */
+
+page {
+  --primary: #3B6FF6;
+  --primary-dark: #2B57CC;
+  --accent: #6C5CE7;
+  --success: #16A34A;
+  --success-bg: #E9F9EF;
+  --danger: #E5484D;
+  --danger-bg: #FDECEC;
+  --text-1: #1B2233;
+  --text-2: #5C6779;
+  --text-3: #9AA4B5;
+  --line: #EDF0F6;
+  --bg: #F4F6FB;
+  --card: #FFFFFF;
+
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* ---------- 布局容器 ---------- */
+.page {
+  min-height: 100vh;
+  padding: 24rpx 32rpx calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(27, 34, 51, 0.05);
+}
+
+.card + .card {
+  margin-top: 24rpx;
+}
+
+/* ---------- 文字 ---------- */
+.title-lg {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.title-md {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.text-2 {
+  color: var(--text-2);
+}
+
+.text-3 {
+  color: var(--text-3);
+  font-size: 24rpx;
+}
+
+.mono {
+  font-family: "SF Mono", Consolas, monospace;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.btn:active {
+  opacity: 0.85;
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4A7DFF 0%, #6C5CE7 100%);
+  color: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(74, 125, 255, 0.28);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--primary);
+  border: 2rpx solid #D9E3FB;
+}
+
+.btn-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---------- 进度条 ---------- */
+.progress-track {
+  height: 14rpx;
+  border-radius: 999rpx;
+  background: #E8ECF5;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #4A7DFF, #6C5CE7);
+  transition: width 0.35s ease;
+}
+
+/* ---------- 状态页 ---------- */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+
+.state-emoji {
+  font-size: 96rpx;
+  line-height: 1;
+  margin-bottom: 24rpx;
+}
+
+.state-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.state-desc {
+  font-size: 26rpx;
+  color: var(--text-3);
+  margin-bottom: 40rpx;
+}
+
+/* ---------- 通用小标签 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.8;
+}
+
+.tag-blue {
+  background: #EDF2FF;
+  color: var(--primary);
+}
+
+.tag-green {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.tag-red {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.tag-gray {
+  background: #F1F3F8;
+  color: var(--text-2);
+}

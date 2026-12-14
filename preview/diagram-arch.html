@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>系统架构图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 700px;
+    padding: 30px 26px;
+    background: #fff;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #1B2233;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  .layer {
+    border-radius: 12px;
+    padding: 16px 20px 18px;
+    border: 1.5px solid #D5DFF0;
+    background: #F8FAFF;
+  }
+  .layer-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .layer-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: #3B6FF6;
+    color: #fff;
+  }
+  .layer-name { font-size: 14px; font-weight: 600; }
+  .layer-desc { font-size: 11.5px; color: #7A879C; margin-left: auto; }
+
+  .mods { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mod {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #fff;
+    border: 1px solid #E1E8F5;
+  }
+  .mod-name {
+    font-size: 13px;
+    font-weight: 600;
+    font-family: "SF Mono", Consolas, monospace;
+    color: #2B4C8C;
+  }
+  .mod-role { margin-top: 4px; font-size: 11.5px; color: #5C6779; line-height: 1.5; }
+  .mod ul { margin: 6px 0 0 14px; }
+  .mod li { font-size: 11px; color: #6B7A90; line-height: 1.65; }
+
+  .connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 0;
+  }
+  .connector .line {
+    width: 2px;
+    height: 18px;
+    background: #B9C6DC;
+    position: relative;
+  }
+  .connector .line::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #B9C6DC;
+  }
+  .connector .cap {
+    font-size: 11px;
+    color: #7A879C;
+    background: #fff;
+    padding: 1px 8px;
+    margin: 2px 0;
+  }
+
+  .l2 { background: #F5F9FF; }
+  .l3 { background: #F4FBF6; }
+  .l3 .layer-tag { background: #16A34A; }
+  .l2 .layer-tag { background: #6C5CE7; }
+
+  .note {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-left: 3px solid #3B6FF6;
+    background: #F7FAFF;
+    font-size: 11.5px;
+    color: #5C6779;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<h1>四级单词闯关小程序 · 模块架构</h1>
+
+<!-- 页面层 -->
+<div class="layer">
+  <div class="layer-head">
+    <span class="layer-tag">VIEW</span>
+    <span class="layer-name">页面层</span>
+    <span class="layer-desc">原生 WXML / WXSS，负责展示与交互</span>
+  </div>
+  <div class="mods">
+    <div class="mod">
+      <div class="mod-name">pages/index</div>
+      <div class="mod-role">学习首页</div>
+      <ul><li>学习概览</li><li>模式入口</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mod-name">pages/quiz</div>
+      <div class="mod-role">闯关答题</div>
+      <ul><li>三种题型</li><li>即时反馈</li><li>结算</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mod-name">pages/wrong</div>
+      <div class="mod-role">错词本</div>
+      <ul><li>错词列表</li><li>移出 / 复习</li></ul>
+    </div>
+    <div class="mod">
+      <div class="mod-name">pages/stats</div>
+      <div class="mod-role">学习统计</div>
+      <ul><li>累计数据</li><li>掌握度分布</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="connector">
+  <div class="line"></div>
+  <div class="cap">调用 · 传参 · setData 回填</div>
+  <div class="line"></div>
+</div>
+
+<!-- 逻辑层 -->
+<div class="layer l2">
+  <div class="layer-head">
+    <span class="layer-tag">LOGIC</span>
+    <span class="layer-name">业务逻辑层</span>
+    <span class="layer-desc">纯函数，不依赖页面实例，可独立测试</span>
+  </div>
+  <div class="mods">
+    <div class="mod">
+      <div class="mod-name">utils/quiz.js</div>
+      <div class="mod-role">出题引擎</div>
+      <ul>
+        <li>掌握度加权抽样</li>
+        <li>同词性干扰项生成</li>
+        <li>三种题型构造</li>
+        <li>拼写答案判定</li>
+      </ul>
+    </div>
+    <div class="mod">
+      <div class="mod-name">页面状态机</div>
+      <div class="mod-role">quiz 页内逻辑</div>
+      <ul>
+        <li>loading → answering</li>
+        <li>answering ⇄ feedback</li>
+        <li>→ finished</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="connector">
+  <div class="line"></div>
+  <div class="cap">读写 · 统一返回 { data, error }</div>
+  <div class="line"></div>
+</div>
+
+<!-- 数据层 -->
+<div class="layer l3">
+  <div class="layer-head">
+    <span class="layer-tag">DATA</span>
+    <span class="layer-name">数据层</span>
+    <span class="layer-desc">本地存储，无需网络与登录</span>
+  </div>
+  <div class="mods">
+    <div class="mod">
+      <div class="mod-name">utils/store.js</div>
+      <div class="mod-role">存储封装</div>
+      <ul>
+        <li>wx.getStorageSync / setStorageSync</li>
+        <li>掌握度 level 0-5 升降</li>
+        <li>错词本派生与排序</li>
+        <li>跨天自动清零今日计数</li>
+      </ul>
+    </div>
+    <div class="mod">
+      <div class="mod-name">utils/words.js</div>
+      <div class="mod-role">静态词库</div>
+      <ul>
+        <li>100 个 CET-4 高频词</li>
+        <li>音标 / 词性 / 释义 / 例句</li>
+        <li>按 id 索引查询</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <strong>分层要点：</strong>页面层只做展示与事件转发，全部业务判断下沉到 utils，
+  因此出题与存储逻辑可以在 Node 环境中脱离小程序运行时直接测试（见 tests/logic.test.js，32 项断言）。
+  存储层统一返回 <code>{ data, error }</code> 而不抛异常，页面据此切换 loading / empty / error 三态。
+</div>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+/* ---------- 总览卡 ---------- */
+.overview-card {
+  padding: 36rpx 32rpx 32rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(140deg, #4A7DFF 0%, #6C5CE7 100%);
+  box-shadow: 0 16rpx 40rpx rgba(74, 125, 255, 0.28);
+  color: #fff;
+}
+
+.ov-title {
+  font-size: 24rpx;
+  opacity: 0.82;
+  letter-spacing: 2rpx;
+}
+
+.ov-main {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.ov-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ov-value {
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ov-label {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+.ov-divider {
+  width: 2rpx;
+  height: 56rpx;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ov-progress {
+  margin-top: 36rpx;
+  padding-top: 26rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.ov-progress-label {
+  font-size: 22rpx;
+  opacity: 0.85;
+}
+
+.overview-card .progress-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.overview-card .progress-fill {
+  background: #fff;
+}
+
+/* ---------- 通用卡片头 ---------- */
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+/* ---------- 今日 ---------- */
+.today-row {
+  display: flex;
+  align-items: center;
+}
+
+.today-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0;
+  border-right: 2rpx solid var(--line);
+}
+
+.today-cell:last-child {
+  border-right: none;
+}
+
+.today-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.today-num.accent {
+  color: var(--primary);
+}
+
+.today-label {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+/* ---------- 掌握度分布 ---------- */
+.dist-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.dist-label {
+  width: 72rpx;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.dist-bar {
+  flex: 1;
+  height: 20rpx;
+  margin: 0 20rpx;
+  border-radius: 999rpx;
+  background: #F1F4FA;
+  overflow: hidden;
+}
+
+.dist-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  transition: width 0.4s ease;
+}
+
+.dist-lv-0 {
+  background: #D8DEEA;
+}
+
+.dist-lv-1 {
+  background: #9BB6F5;
+}
+
+.dist-lv-2 {
+  background: #6E93EF;
+}
+
+.dist-lv-3 {
+  background: #4A7DFF;
+}
+
+.dist-lv-4 {
+  background: #3F63D6;
+}
+
+.dist-lv-5 {
+  background: #16A34A;
+}
+
+.dist-count {
+  width: 64rpx;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ---------- 错词入口 ---------- */
+.link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.link-card:active {
+  background: #FAFBFE;
+}
+
+.link-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.link-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.link-desc {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.link-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+/* ---------- 重置 ---------- */
+.reset-btn {
+  margin-top: 40rpx;
+  height: 88rpx;
+  color: var(--danger);
+  border-color: #FBD5D6;
+  font-size: 28rpx;
+}
+
+.reset-tip {
+  display: block;
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.state-btn {
+  padding: 0 64rpx;
+  height: 84rpx;
+  font-size: 28rpx;
+}
