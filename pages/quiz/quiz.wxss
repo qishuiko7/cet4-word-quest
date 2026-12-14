@@ -108,6 +108,8 @@
 
 /* ---------- 拼写输入 ---------- */
 .spell-input {
+  width: 100%;
+  box-sizing: border-box;
   height: 96rpx;
   margin-top: 28rpx;
   padding: 0 24rpx;
@@ -367,7 +369,7 @@
 .result-grade {
   font-size: 28rpx;
   letter-spacing: 2rpx;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .result-score-row {
@@ -393,7 +395,7 @@
   display: block;
   margin-top: 12rpx;
   font-size: 24rpx;
-  opacity: 0.8;
+  opacity: 0.92;
 }
 
 .result-stats {
@@ -419,7 +421,7 @@
 .rs-label {
   margin-top: 4rpx;
   font-size: 22rpx;
-  opacity: 0.8;
+  opacity: 0.92;
 }
 
 .rs-divider {

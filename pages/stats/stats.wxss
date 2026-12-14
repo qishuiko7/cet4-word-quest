@@ -9,7 +9,7 @@
 
 .ov-title {
   font-size: 24rpx;
-  opacity: 0.82;
+  opacity: 0.92;
   letter-spacing: 2rpx;
 }
 
@@ -35,7 +35,7 @@
 .ov-label {
   margin-top: 6rpx;
   font-size: 22rpx;
-  opacity: 0.8;
+  opacity: 0.92;
 }
 
 .ov-divider {
@@ -58,7 +58,7 @@
 
 .ov-progress-label {
   font-size: 22rpx;
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 .overview-card .progress-track {

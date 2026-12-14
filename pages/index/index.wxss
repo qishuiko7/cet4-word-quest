@@ -64,7 +64,7 @@
 
 .today-label {
   font-size: 24rpx;
-  opacity: 0.8;
+  opacity: 0.92;
 }
 
 .today-num-row {
@@ -86,7 +86,7 @@
 .today-unit {
   margin-left: 6rpx;
   font-size: 24rpx;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 .today-progress {
@@ -100,7 +100,7 @@
 }
 
 .progress-head .text-3 {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .today-card .progress-track {
